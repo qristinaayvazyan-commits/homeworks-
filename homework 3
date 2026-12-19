@@ -1,0 +1,360 @@
+import java.util.Scanner;
+
+/**
+ * Utility methods for working with {@link String} and {@link StringBuilder}.
+ */
+public class StringUtil {
+
+    private static final int PAD_LENGTH = 20;
+
+    /**
+     * Concatenates two strings.
+     *
+     * @param first  first string
+     * @param second second string
+     * @return concatenated string
+     */
+    public static String concat(String first, String second) {
+        return first + second;
+    }
+
+    /**
+     * Concatenates two integers and a string.
+     *
+     * @param a     first number
+     * @param b     second number
+     * @param label trailing text
+     * @return concatenated string
+     */
+    public static String concat(int a, int b, String label) {
+        return a + "" + b + label;
+    }
+
+    /**
+     * Concatenates a numeric string, an integer, and a label.
+     *
+     * @param numStr numeric string
+     * @param number integer value
+     * @param label  trailing text
+     * @return concatenated string
+     */
+    public static String concat(String numStr, int number, String label) {
+        return numStr + number + label;
+    }
+
+    /**
+     * Concatenates two strings with a number in between.
+     *
+     * @param prefix leading text
+     * @param middle middle number
+     * @param suffix trailing text
+     * @return concatenated string
+     */
+    public static String concat(String prefix, int middle, String suffix) {
+        return prefix + middle + suffix;
+    }
+
+    /**
+     * Prints each space-separated token of {@code text} on its own line.
+     *
+     * @param text source text
+     */
+    public static void printWordsByLine(String text) {
+        if (text == null || text.isEmpty()) {
+            return;
+        }
+        int start = 0;
+        for (int i = 0; i <= text.length(); i++) {
+            if (i == text.length() || text.charAt(i) == ' ') {
+                if (i > start) {
+                    System.out.println(text.substring(start, i));
+                }
+                start = i + 1;
+            }
+        }
+    }
+
+    /**
+     * Reverses the given string.
+     *
+     * @param input source string
+     * @return reversed string
+     */
+    public static String reverse(String input) {
+        if (input == null) {
+            return null;
+        }
+        char[] chars = input.toCharArray();
+        int left = 0;
+        int right = chars.length - 1;
+        while (left < right) {
+            char tmp = chars[left];
+            chars[left] = chars[right];
+            chars[right] = tmp;
+            left++;
+            right--;
+        }
+        return new String(chars);
+    }
+
+    /**
+     * Counts how many times {@code token} occurs in {@code line}.
+     *
+     * @param line  source text
+     * @param token substring to search for
+     * @return occurrence count
+     */
+    public static int countSubString(String line, String token) {
+        if (line == null || token == null || token.isEmpty()) {
+            return 0;
+        }
+        int count = 0;
+        int pos = 0;
+        while ((pos = line.indexOf(token, pos)) != -1) {
+            count++;
+            pos += token.length();
+        }
+        return count;
+    }
+
+    /**
+     * Converts {@code text} to uppercase using {@link String}.
+     *
+     * @param text source text
+     * @return uppercase string
+     */
+    public static String toUpperCaseString(String text) {
+        if (text == null) {
+            return null;
+        }
+        return text.toUpperCase();
+    }
+
+    /**
+     * Converts {@code text} to uppercase using {@link StringBuilder}.
+     *
+     * @param text source text
+     * @return uppercase string
+     */
+    public static String toUpperCaseBuilder(String text) {
+        if (text == null) {
+            return null;
+        }
+        StringBuilder sb = new StringBuilder(text);
+        for (int i = 0; i < sb.length(); i++) {
+            char ch = sb.charAt(i);
+            if (ch >= 'a' && ch <= 'z') {
+                sb.setCharAt(i, (char) (ch - ('a' - 'A')));
+            }
+        }
+        return sb.toString();
+    }
+
+    /**
+     * Reads a line from {@code scanner} and pads it with {@code '*'} up to length 20.
+     *
+     * @param scanner console scanner
+     * @return padded line
+     */
+    public static String readAndPadTo20(Scanner scanner) {
+        String line = scanner.nextLine();
+        if (line.length() >= PAD_LENGTH) {
+            return line;
+        }
+        StringBuilder sb = new StringBuilder(line);
+        while (sb.length() < PAD_LENGTH) {
+            sb.append('*');
+        }
+        return sb.toString();
+    }
+
+    /**
+     * Removes all occurrences of {@code 'a'} using {@link String}.
+     *
+     * @param text source text
+     * @return string without {@code 'a'}
+     */
+    public static String removeCharAString(String text) {
+        if (text == null) {
+            return null;
+        }
+        return text.replace("a", "");
+    }
+
+    /**
+     * Removes all occurrences of {@code 'a'} using {@link StringBuilder}.
+     *
+     * @param text source text
+     * @return string without {@code 'a'}
+     */
+    public static String removeCharABuilder(String text) {
+        if (text == null) {
+            return null;
+        }
+        StringBuilder sb = new StringBuilder(text);
+        for (int i = sb.length() - 1; i >= 0; i--) {
+            if (sb.charAt(i) == 'a') {
+                sb.deleteCharAt(i);
+            }
+        }
+        return sb.toString();
+    }
+
+    /**
+     * Replaces all occurrences of {@code 'a'} with {@code '*'} using {@link String}.
+     *
+     * @param text source text
+     * @return updated string
+     */
+    public static String replaceAWithStar(String text) {
+        if (text == null) {
+            return null;
+        }
+        return text.replace('a', '*');
+    }
+
+    /**
+     * Finds the longest space-separated word in {@code text}.
+     *
+     * @param text source text
+     * @return longest word
+     */
+    public static String findLongestWord(String text) {
+        if (text == null || text.isEmpty()) {
+            return "";
+        }
+        String[] words = text.split(" ");
+        String longest = "";
+        for (String word : words) {
+            if (word.length() > longest.length()) {
+                longest = word;
+            }
+        }
+        return longest;
+    }
+
+    /**
+     * Finds the index of the first occurrence of {@code c} starting from index 3.
+     *
+     * @param text source text
+     * @param c    character to find
+     * @return index, or -1 if not found
+     */
+    public static int indexOfFromThird(String text, String c) {
+        if (text == null || c == null || c.isEmpty() || text.length() <= 3) {
+            return -1;
+        }
+        return text.indexOf(c, 3);
+    }
+
+    /**
+     * Prints the substring from index 0 up to {@code n} using {@link String}.
+     *
+     * @param line source string
+     * @param n    end index (exclusive)
+     */
+    public static void printSubLine(String line, int n) {
+        if (line == null || n < 0) {
+            return;
+        }
+        int end = Math.min(n, line.length());
+        System.out.println(line.substring(0, end));
+    }
+
+    /**
+     * Prints the substring from index 0 up to {@code n} using {@link StringBuilder}.
+     *
+     * @param line source builder
+     * @param n    end index (exclusive)
+     */
+    public static void printSubLine(StringBuilder line, int n) {
+        if (line == null || n < 0) {
+            return;
+        }
+        int end = Math.min(n, line.length());
+        System.out.println(line.substring(0, end));
+    }
+
+    /**
+     * Checks whether {@code value} is neither {@code null} nor empty.
+     *
+     * @param value string to check
+     * @return {@code true} if non-null and non-empty
+     */
+    public static boolean isNotNullOrEmpty(String value) {
+        return value != null && !value.isEmpty();
+    }
+
+    /**
+     * Splits {@code sentence} by {@code ','} and returns the longest segment.
+     *
+     * @param sentence comma-separated text
+     * @return longest segment
+     */
+    public static String longestPartByComma(String sentence) {
+        if (sentence == null || sentence.isEmpty()) {
+            return "";
+        }
+        String[] parts = sentence.split(",");
+        String longest = "";
+        for (String part : parts) {
+            String trimmed = part.trim();
+            if (trimmed.length() > longest.length()) {
+                longest = trimmed;
+            }
+        }
+        return longest;
+    }
+
+    public static void main(String[] args) {
+        String sampleLine = "We are living in an yellow submarine. We don't  have anything";
+
+        // 1
+        System.out.println(concat("hello", "world"));
+        System.out.println(concat(1, 2, "hello"));
+        System.out.println(concat("1", 2, "hello"));
+        System.out.println(concat("hello", 1, "world"));
+
+        // 2
+        printWordsByLine("We are living in");
+
+        // 3
+        System.out.println(reverse("sample"));
+
+        // 4
+        System.out.println(countSubString(sampleLine, "in"));
+
+        // 5
+        System.out.println(toUpperCaseString("hello world"));
+        System.out.println(toUpperCaseBuilder("hello world"));
+
+        // 6 (uncomment Scanner test if running interactively)
+        // Scanner scanner = new Scanner(System.in);
+        // System.out.println(readAndPadTo20(scanner));
+
+        // 7
+        System.out.println(removeCharAString(sampleLine));
+        System.out.println(removeCharABuilder(sampleLine));
+
+        // 8
+        System.out.println(replaceAWithStar(sampleLine));
+
+        // 9
+        System.out.println(findLongestWord(sampleLine));
+
+        // 10
+        System.out.println("index " + indexOfFromThird(sampleLine, "a"));
+
+        // 11
+        printSubLine(sampleLine, 10);
+        printSubLine(new StringBuilder(sampleLine), 10);
+
+        // 12
+        System.out.println(isNotNullOrEmpty(""));
+        System.out.println(isNotNullOrEmpty("abc"));
+
+        // 13
+        String commaText = "We, are, living, in an, yellow, submarine, We don't,  have anything";
+        System.out.println(longestPartByComma(commaText));
+    }
+}
