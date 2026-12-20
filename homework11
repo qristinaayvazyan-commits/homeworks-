@@ -1,0 +1,214 @@
+public class ArrayHomework {
+
+    public static void printPositive(int[] n) {
+        if (n == null) return;
+        for (int i = 0; i < n.length; i++) {
+            if (n[i] > 0) System.out.println(n[i]);
+        }
+    }
+
+    public static void printReverse(short[] s) {
+        if (s == null) return;
+        for (int i = s.length - 1; i >= 0; i--) {
+            System.out.print(s[i]);
+        }
+        System.out.println();
+    }
+
+    public static long maxElement(long[] l) {
+        long max = l[0];
+        for (int i = 1; i < l.length; i++) {
+            if (l[i] > max) max = l[i];
+        }
+        System.out.println(max);
+        return max;
+    }
+
+    public static float minElement(float[] f) {
+        float min = f[0];
+        for (int i = 1; i < f.length; i++) {
+            if (f[i] < min) min = f[i];
+        }
+        System.out.println(min);
+        return min;
+    }
+
+    public static void copyArray(int[] n, int[] m) {
+        int len = Math.min(n.length, m.length);
+        for (int i = 0; i < len; i++) {
+            m[i] = n[i];
+        }
+    }
+
+    public static int[] sumArrays(int[] a, int[] b) {
+        int[] res = new int[a.length];
+        for (int i = 0; i < a.length; i++) {
+            res[i] = a[i] + b[i];
+        }
+        return res;
+    }
+
+    public static int countK(int[] array, int k) {
+        int c = 0;
+        for (int x : array) {
+            if (x == k) c++;
+        }
+        return c;
+    }
+
+    public static void printTriples(int[] array) {
+        for (int i = 0; i < array.length; i++) {
+            for (int j = i + 1; j < array.length; j++) {
+                for (int k = j + 1; k < array.length; k++) {
+                    System.out.print("{" + array[i] + "," + array[j] + "," + array[k] + "} ");
+                }
+            }
+        }
+        System.out.println();
+    }
+
+    public static void sortDesc(int[] array) {
+        for (int i = 0; i < array.length - 1; i++) {
+            for (int j = i + 1; j < array.length; j++) {
+                if (array[j] > array[i]) {
+                    int t = array[i];
+                    array[i] = array[j];
+                    array[j] = t;
+                }
+            }
+        }
+    }
+
+    public static void evensFirst(int[] array) {
+        int[] res = new int[array.length];
+        int idx = 0;
+        for (int x : array) {
+            if (x % 2 == 0) res[idx++] = x;
+        }
+        for (int x : array) {
+            if (x % 2 != 0) res[idx++] = x;
+        }
+        for (int i = 0; i < array.length; i++) {
+            array[i] = res[i];
+        }
+    }
+
+    public static double[] removeZeros(double[] array) {
+        int cnt = 0;
+        for (double x : array) {
+            if (x != 0) cnt++;
+        }
+        double[] res = new double[cnt];
+        int idx = 0;
+        for (double x : array) {
+            if (x != 0) res[idx++] = x;
+        }
+        return res;
+    }
+
+    public static void printLongestNonDecreasing(int[] array) {
+        if (array.length == 0) return;
+        int bestStart = 0, bestLen = 1;
+        int curStart = 0, curLen = 1;
+        for (int i = 1; i < array.length; i++) {
+            if (array[i] >= array[i - 1]) {
+                curLen++;
+            } else {
+                if (curLen > bestLen) {
+                    bestLen = curLen;
+                    bestStart = curStart;
+                }
+                curStart = i;
+                curLen = 1;
+            }
+        }
+        if (curLen > bestLen) {
+            bestLen = curLen;
+            bestStart = curStart;
+        }
+        for (int i = bestStart; i < bestStart + bestLen; i++) {
+            System.out.print(array[i] + (i < bestStart + bestLen - 1 ? "," : ""));
+        }
+        System.out.println();
+    }
+
+    public static int binaryToDecimal(int[] bits) {
+        int val = 0;
+        for (int b : bits) {
+            val = val * 2 + b;
+        }
+        System.out.println(val);
+        return val;
+    }
+
+    public static void printAboveDiagonal(int[][] m) {
+        for (int i = 0; i < m.length; i++) {
+            for (int j = i + 1; j < m[i].length; j++) {
+                System.out.print(m[i][j] + " ");
+            }
+        }
+        System.out.println();
+    }
+
+    public static void transpose(int[][] m) {
+        for (int i = 0; i < m.length; i++) {
+            for (int j = i + 1; j < m[i].length; j++) {
+                int t = m[i][j];
+                m[i][j] = m[j][i];
+                m[j][i] = t;
+            }
+        }
+    }
+
+    public static void checkRowsEven(int[][] m) {
+        for (int i = 0; i < m.length; i++) {
+            int sum = 0;
+            for (int j = 0; j < m[i].length; j++) {
+                sum += m[i][j];
+            }
+            if (sum % 2 != 0) {
+                System.out.println("NO");
+                return;
+            }
+        }
+        System.out.println("YES");
+    }
+
+    public static void main(String[] args) {
+        printPositive(new int[]{-2, 5, 0, 8});
+        printReverse(new short[]{2, 5, 7});
+        maxElement(new long[]{4, 19, 2});
+        minElement(new float[]{3.2f, 0.5f, 7.1f});
+
+        int[] m = new int[3];
+        copyArray(new int[]{1, 2, 3}, m);
+
+        int[] s = sumArrays(new int[]{1, 5, 6, 4, 7}, new int[]{7, 4, 2, 3, 5});
+        System.out.println(s[0]);
+
+        System.out.println(countK(new int[]{1, 5, 6, 4, 5}, 5));
+        printTriples(new int[]{1, 5, 6, 4});
+
+        int[] a1 = {1, 5, 6, 4, 9, 7, 1};
+        sortDesc(a1);
+
+        int[] a2 = {1, 5, 6, 4, 9, 7, 1};
+        evensFirst(a2);
+
+        double[] nz = removeZeros(new double[]{1, 0, 6, 4, 9, 0, 0});
+        System.out.println(nz.length);
+
+        printLongestNonDecreasing(new int[]{1, 5, 6, 4, 9, 0, 4, 7, 7, 9, 1});
+        binaryToDecimal(new int[]{1, 1, 0, 0, 1, 1});
+
+        int[][] m1 = {
+            {1, -1, 0},
+            {2, -2, -1},
+            {9, 7, -17}
+        };
+        printAboveDiagonal(m1);
+        transpose(m1);
+        checkRowsEven(m1);
+    }
+}
+```[cite: 8, 9, 10]
