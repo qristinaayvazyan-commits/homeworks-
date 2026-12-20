@@ -1,13 +1,5 @@
-/**
- * Utility class for array and matrix tasks.
- */
 public class ArrayUtil {
 
-    /**
-     * Prints positive numbers from {@code array}.
-     *
-     * @param array source array
-     */
     public static void printPositive(int[] array) {
         if (array == null) {
             return;
@@ -19,11 +11,6 @@ public class ArrayUtil {
         }
     }
 
-    /**
-     * Prints elements of {@code s} in reverse order.
-     *
-     * @param s source array
-     */
     public static void printReverse(short[] s) {
         if (s == null) {
             return;
@@ -33,12 +20,6 @@ public class ArrayUtil {
         }
     }
 
-    /**
-     * Finds and prints the maximum element of {@code l}.
-     *
-     * @param l source array
-     * @return maximum value
-     */
     public static long maxElement(long[] l) {
         long max = l[0];
         for (int i = 1; i < l.length; i++) {
@@ -50,12 +31,6 @@ public class ArrayUtil {
         return max;
     }
 
-    /**
-     * Finds and prints the minimum element of {@code f}.
-     *
-     * @param f source array
-     * @return minimum value
-     */
     public static float minElement(float[] f) {
         float min = f[0];
         for (int i = 1; i < f.length; i++) {
@@ -67,12 +42,6 @@ public class ArrayUtil {
         return min;
     }
 
-    /**
-     * Copies elements from {@code n} into {@code m}.
-     *
-     * @param n source array
-     * @param m destination array
-     */
     public static void copyArray(int[] n, int[] m) {
         int limit = Math.min(n.length, m.length);
         for (int i = 0; i < limit; i++) {
@@ -80,13 +49,6 @@ public class ArrayUtil {
         }
     }
 
-    /**
-     * Sums two equal-length arrays into a new third array.
-     *
-     * @param array1 first array
-     * @param array2 second array
-     * @return resulting sum array
-     */
     public static int[] sumArrays(int[] array1, int[] array2) {
         int[] result = new int[array1.length];
         for (int i = 0; i < array1.length; i++) {
@@ -95,13 +57,6 @@ public class ArrayUtil {
         return result;
     }
 
-    /**
-     * Counts how many times {@code k} appears in {@code array}.
-     *
-     * @param array source array
-     * @param k     value to count
-     * @return occurrence count
-     */
     public static int countOccurrences(int[] array, int k) {
         int count = 0;
         for (int i = 0; i < array.length; i++) {
@@ -112,11 +67,6 @@ public class ArrayUtil {
         return count;
     }
 
-    /**
-     * Prints all unique triples from {@code array}.
-     *
-     * @param array source array
-     */
     public static void printTriples(int[] array) {
         for (int i = 0; i < array.length; i++) {
             for (int j = i + 1; j < array.length; j++) {
@@ -127,11 +77,6 @@ public class ArrayUtil {
         }
     }
 
-    /**
-     * Sorts {@code array} in descending order in place.
-     *
-     * @param array source array
-     */
     public static void sortDescending(int[] array) {
         for (int i = 0; i < array.length - 1; i++) {
             for (int j = i + 1; j < array.length; j++) {
@@ -144,11 +89,6 @@ public class ArrayUtil {
         }
     }
 
-    /**
-     * Moves odd numbers to the end while keeping even numbers first.
-     *
-     * @param array source array
-     */
     public static void evensThenOdds(int[] array) {
         int[] temp = new int[array.length];
         int pos = 0;
@@ -167,12 +107,6 @@ public class ArrayUtil {
         }
     }
 
-    /**
-     * Removes all zero values from {@code array} and returns a compact copy.
-     *
-     * @param array source array
-     * @return array without zeros
-     */
     public static double[] removeZeros(double[] array) {
         int nonZero = 0;
         for (int i = 0; i < array.length; i++) {
@@ -190,11 +124,6 @@ public class ArrayUtil {
         return cleaned;
     }
 
-    /**
-     * Prints the longest non-decreasing subarray.
-     *
-     * @param array source array
-     */
     public static void printLongestIncreasing(int[] array) {
         if (array.length == 0) {
             return;
@@ -227,12 +156,6 @@ public class ArrayUtil {
         System.out.println();
     }
 
-    /**
-     * Converts a binary digit array into its decimal value and prints it.
-     *
-     * @param bits array containing 0 and 1
-     * @return decimal value
-     */
     public static int binaryToDecimal(int[] bits) {
         int value = 0;
         for (int i = 0; i < bits.length; i++) {
@@ -242,11 +165,6 @@ public class ArrayUtil {
         return value;
     }
 
-    /**
-     * Prints elements strictly above the main diagonal of a square matrix.
-     *
-     * @param matrix square matrix
-     */
     public static void printAboveMainDiagonal(int[][] matrix) {
         for (int r = 0; r < matrix.length; r++) {
             for (int c = r + 1; c < matrix[r].length; c++) {
@@ -255,11 +173,6 @@ public class ArrayUtil {
         }
     }
 
-    /**
-     * Reflects a square matrix across its main diagonal in place.
-     *
-     * @param matrix square matrix
-     */
     public static void transposeInPlace(int[][] matrix) {
         for (int r = 0; r < matrix.length; r++) {
             for (int c = r + 1; c < matrix[r].length; c++) {
@@ -270,11 +183,6 @@ public class ArrayUtil {
         }
     }
 
-    /**
-     * Prints YES if the sum of every row in {@code matrix} is even, otherwise NO.
-     *
-     * @param matrix square matrix
-     */
     public static void checkRowSumsEven(int[][] matrix) {
         for (int r = 0; r < matrix.length; r++) {
             int rowSum = 0;
