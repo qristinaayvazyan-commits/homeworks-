@@ -1,0 +1,102 @@
+package inheritance_homework;
+
+class Parent {
+    void showMessage() {
+        System.out.println("Hello Parent class");
+    }
+}
+
+class Child extends Parent {
+    void showMessage() {
+        System.out.println("Hello Child class");
+    }
+
+    void printAll() {
+        super.showMessage();
+        showMessage();
+    }
+}
+
+class SuperClass {
+    String message = "Hello SuperClass class";
+}
+
+class SubClass extends SuperClass {
+    String message = "Hello SubClass class";
+
+    void showMessages() {
+        System.out.println(super.message);
+        System.out.println(this.message);
+    }
+}
+
+class Car {
+    private int passengerCount;
+    private char engineType;
+
+    public Car(int passengerCount, char engineType) {
+        setPassengerCount(passengerCount);
+        setEngineType(engineType);
+    }
+
+    public int getPassengerCount() {
+        return passengerCount;
+    }
+
+    public void setPassengerCount(int passengerCount) {
+        if (passengerCount >= 2) {
+            this.passengerCount = passengerCount;
+        } else {
+            this.passengerCount = 2;
+        }
+    }
+
+    public char getEngineType() {
+        return engineType;
+    }
+
+    public void setEngineType(char engineType) {
+        if ((engineType >= 'a' && engineType <= 'z') || (engineType >= 'A' && engineType <= 'Z')) {
+            this.engineType = engineType;
+        } else {
+            this.engineType = 'A';
+        }
+    }
+}
+
+class Truck extends Car {
+    private int capacity = 0;
+
+    public Truck(int passengerCount, char engineType) {
+        super(passengerCount, engineType);
+    }
+
+    public Truck(int passengerCount, char engineType, int capacity) {
+        super(passengerCount, engineType);
+        this.capacity = capacity;
+    }
+
+    public int getCapacity() {
+        return capacity;
+    }
+
+    public void setCapacity(int capacity) {
+        this.capacity = capacity;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Child c = new Child();
+        c.printAll();
+
+        SubClass s = new SubClass();
+        s.showMessages();
+
+        Car car = new Car(4, 'V');
+        System.out.println(car.getPassengerCount() + " " + car.getEngineType());
+
+        Truck t = new Truck(2, 'D', 100);
+        System.out.println(t.getPassengerCount() + " " + t.getEngineType() + " " + t.getCapacity());
+    }
+}
