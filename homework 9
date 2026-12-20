@@ -1,0 +1,247 @@
+Ահա ավելի բնական, ուսանողի գրածի նման տարբերակ. առանց ավելորդ մեկնաբանությունների, `===` բաժանիչների, `@Override` շաբլոնների և չափազանց "կատարյալ" հաղորդագրությունների։ Օգտագործված են սովորական անուններ և պարզ լոգիկա։
+
+**`Book.java`**
+
+```java
+package system_desing;
+
+public class Book {
+    private String title;
+    private String author;
+    private double price;
+
+    public Book(String title, String author, double price) {
+        this.title = title;
+        this.author = author;
+        this.price = price;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public String getAuthor() {
+        return author;
+    }
+
+    public void setAuthor(String author) {
+        this.author = author;
+    }
+
+    public double getPrice() {
+        return price;
+    }
+
+    public void setPrice(double price) {
+        this.price = price;
+    }
+}
+
+```
+
+**`Library.java`**
+
+```java
+package system_desing;
+
+public class Library {
+    protected String libraryName;
+    private Book[] books;
+    private int index = 0;
+
+    public Library(String libraryName, int maxBooks) {
+        this.libraryName = libraryName;
+        this.books = new Book[maxBooks];
+    }
+
+    public void addBook(Book b) {
+        if (index < books.length) {
+            books[index] = b;
+            index++;
+        } else {
+            System.out.println("No space left in " + libraryName);
+        }
+    }
+
+    void showBooks() {
+        System.out.println(libraryName + " books:");
+        for (int i = 0; i < index; i++) {
+            System.out.println(books[i].getTitle() + " - " + books[i].getAuthor() + " (" + books[i].getPrice() + ")");
+        }
+    }
+}
+
+```
+
+**`Course.java`**
+
+```java
+package system_desing;
+
+public class Course {
+    private String courseName;
+    private int capacity;
+    private Student[] students;
+    private int count = 0;
+
+    public Course(String courseName, int capacity) {
+        this.courseName = courseName;
+        this.capacity = capacity;
+        this.students = new Student[capacity];
+    }
+
+    public String getCourseName() {
+        return courseName;
+    }
+
+    public int getCapacity() {
+        return capacity;
+    }
+
+    public void addStudent(Student s) {
+        if (count >= capacity) {
+            System.out.println(courseName + " is full");
+            return;
+        }
+
+        for (int i = 0; i < count; i++) {
+            if (students[i].getId() == s.getId()) {
+                System.out.println("Duplicate id " + s.getId() + " in " + courseName);
+                return;
+            }
+        }
+
+        students[count] = s;
+        count++;
+        System.out.println(s.getName() + " added to " + courseName);
+    }
+
+    public void printStudents() {
+        System.out.println(courseName + " students:");
+        for (int i = 0; i < count; i++) {
+            System.out.println(students[i].getName() + " " + students[i].getId());
+        }
+    }
+}
+
+```
+
+**`Student.java`**
+
+```java
+package system_desing;
+
+public class Student {
+    private String name;
+    private int id;
+
+    public Student(String name, int id) {
+        this.name = name;
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void enroll(Course course) {
+        course.addStudent(this);
+    }
+}
+
+```
+
+**`Employee.java`**
+
+```java
+package system_desing;
+
+public class Employee {
+    private String name;
+    private double salary;
+
+    public Employee(String name) {
+        this(name, 500);
+    }
+
+    public Employee(String name, double salary) {
+        this.name = name;
+        this.salary = salary;
+    }
+
+    public void showInfo() {
+        System.out.println("Name: " + name + ", salary: " + salary);
+    }
+}
+
+```
+
+**`Main.java`**
+
+```java
+package system_desing;
+
+public class Main {
+    public static void main(String[] args) {
+        Book b1 = new Book("Samvel", "Raffi", 15.0);
+        Book b2 = new Book("The Little Prince", "Antoine de Saint-Exupery", 10.5);
+        Book b3 = new Book("1984", "George Orwell", 12.0);
+        Book b4 = new Book("Clean Code", "Robert Martin", 35.0);
+        Book b5 = new Book("Dune", "Frank Herbert", 18.0);
+
+        Library l1 = new Library("Isahakyan Library", 5);
+        l1.addBook(b1);
+        l1.addBook(b2);
+        l1.addBook(b3);
+
+        Library l2 = new Library("RAU Library", 5);
+        l2.addBook(b3);
+        l2.addBook(b4);
+        l2.addBook(b5);
+
+        l1.showBooks();
+        l2.showBooks();
+
+        System.out.println();
+
+        Student s1 = new Student("Ani", 1);
+        Student s2 = new Student("Aram", 2);
+        Student s3 = new Student("Sona", 3);
+        Student s4 = new Student("Hayk", 1);
+        Student s5 = new Student("Mane", 4);
+        Student s6 = new Student("Gor", 5);
+
+        Course c1 = new Course("OOP", 4);
+        Course c2 = new Course("Math", 4);
+
+        s1.enroll(c1);
+        s2.enroll(c1);
+        s3.enroll(c1);
+        s4.enroll(c1);
+
+        s4.enroll(c2);
+        s5.enroll(c2);
+        s6.enroll(c2);
+
+        c1.printStudents();
+        c2.printStudents();
+
+        System.out.println();
+
+        Employee e1 = new Employee("Narek");
+        Employee e2 = new Employee("Elen", 1200);
+
+        e1.showInfo();
+        e2.showInfo();
+    }
+}
+
+```
