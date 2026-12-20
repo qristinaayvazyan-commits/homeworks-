@@ -1,8 +1,4 @@
-Ահա ավելի բնական, ուսանողի գրածի նման տարբերակ. առանց ավելորդ մեկնաբանությունների, `===` բաժանիչների, `@Override` շաբլոնների և չափազանց "կատարյալ" հաղորդագրությունների։ Օգտագործված են սովորական անուններ և պարզ լոգիկա։
 
-**`Book.java`**
-
-```java
 package system_desing;
 
 public class Book {
@@ -75,11 +71,6 @@ public class Library {
     }
 }
 
-```
-
-**`Course.java`**
-
-```java
 package system_desing;
 
 public class Course {
@@ -128,11 +119,7 @@ public class Course {
     }
 }
 
-```
 
-**`Student.java`**
-
-```java
 package system_desing;
 
 public class Student {
@@ -157,11 +144,6 @@ public class Student {
     }
 }
 
-```
-
-**`Employee.java`**
-
-```java
 package system_desing;
 
 public class Employee {
@@ -182,11 +164,6 @@ public class Employee {
     }
 }
 
-```
-
-**`Main.java`**
-
-```java
 package system_desing;
 
 public class Main {
